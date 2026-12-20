@@ -20,6 +20,17 @@ import { Terminal } from '../Terminal/Terminal';
 import { FileEditor } from '../FileEditor/FileEditor';
 import { ConflictResolver } from '../ConflictResolver/ConflictResolver';
 
+const BURST_PARTICLES = Array.from({ length: 12 }, (_, i) => {
+  const angle = (i / 12) * Math.PI * 2;
+  const dist = i % 2 === 0 ? 74 : 52;
+  return {
+    id: i,
+    x: Math.cos(angle) * dist,
+    y: Math.sin(angle) * dist,
+    color: i % 3 === 0 ? '#3fb950' : i % 3 === 1 ? '#58a6ff' : '#a371f7',
+  };
+});
+
 export const GameWorkspace: React.FC = () => {
   const { t } = useTranslation();
   const activeLevel = useGameStore((s) => s.activeLevel);
@@ -205,99 +216,126 @@ export const GameWorkspace: React.FC = () => {
 
         {/* Right Panel (~55%): GitGraph */}
         <section className="flex-1 min-h-[260px] lg:w-[55%] lg:flex-none min-w-0">
-          <GitGraph repoState={repoState} />
+          <GitGraph repoState={repoState} celebrate={Boolean(victory?.passed)} />
         </section>
       </div>
 
       {/* Conflict Resolver Modal */}
       <ConflictResolver />
 
-      {/* Minimal Victory Overlay */}
+      {/* Victory Overlay with Commit-Dot Burst */}
       <AnimatePresence>
         {victory?.passed && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 flex items-center justify-center bg-black/65 p-4"
+            className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 backdrop-blur-[2px] p-4"
           >
             <motion.div
-              initial={{ opacity: 0, y: 12, scale: 0.97 }}
+              initial={{ opacity: 0, y: 16, scale: 0.94 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.97 }}
-              transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-              className="w-full max-w-md rounded-md border border-gh-green/50 bg-surface p-6"
+              exit={{ opacity: 0, y: 8, scale: 0.96 }}
+              transition={{ type: 'spring', stiffness: 360, damping: 26 }}
+              className="relative w-full max-w-md overflow-hidden rounded-md border border-gh-green/60 bg-surface"
             >
-              <motion.div
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.05 }}
-                className="flex items-center gap-2.5 text-gh-green"
-              >
-                <CheckCircle2 className="h-5 w-5" strokeWidth={1.8} />
-                <span className="font-mono text-xs uppercase tracking-wider font-semibold">
-                  LVL {num}
-                </span>
-              </motion.div>
+              <div className="h-1 w-full bg-gh-green" />
 
-              <motion.h2
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-                className="mt-2 text-2xl font-bold tracking-tight text-text-primary"
-              >
-                {t('victory.title')}
-              </motion.h2>
+              <div className="p-6">
+                {/* Animated Emblem + Geometric Node Burst */}
+                <div className="relative flex h-14 w-14 items-center justify-center">
+                  {BURST_PARTICLES.map((p) => (
+                    <motion.span
+                      key={p.id}
+                      initial={{ x: 0, y: 0, scale: 0, opacity: 1 }}
+                      animate={{ x: p.x, y: p.y, scale: [0, 1.1, 0], opacity: [1, 1, 0] }}
+                      transition={{
+                        duration: 0.85,
+                        delay: 0.08,
+                        ease: 'easeOut',
+                      }}
+                      className="pointer-events-none absolute h-2 w-2 rounded-full"
+                      style={{ backgroundColor: p.color }}
+                    />
+                  ))}
+                  <motion.div
+                    initial={{ scale: 0, rotate: -25 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 20 }}
+                    className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-gh-green bg-gh-green/15 text-gh-green"
+                  >
+                    <CheckCircle2 className="h-6 w-6" strokeWidth={2} />
+                  </motion.div>
+                </div>
 
-              <motion.p
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.15 }}
-                className="mt-1.5 text-sm text-text-secondary"
-              >
-                {nextLevel ? t('victory.subtitle') : t('victory.allDone')}
-              </motion.p>
-
-              {victory.triggeredTips.length > 0 && (
                 <motion.div
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.22 }}
-                  className="mt-4 rounded-md border border-gh-amber/40 bg-gh-amber/10 p-3.5"
+                  transition={{ delay: 0.12 }}
+                  className="mt-3 font-mono text-xs uppercase tracking-widest text-gh-green font-semibold"
                 >
-                  <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-gh-amber font-semibold">
-                    <Lightbulb className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    {t('victory.alternativeTitle')}
-                  </div>
-                  {victory.triggeredTips.map((tip) => (
-                    <p
-                      key={tip.messageKey}
-                      className="mt-1.5 text-xs leading-relaxed text-text-primary/90"
-                    >
-                      {t(tip.messageKey)}
-                    </p>
-                  ))}
+                  LVL {num} · PASSED
                 </motion.div>
-              )}
 
-              <div className="mt-6 flex items-center justify-end gap-2.5">
-                <button
-                  type="button"
-                  onClick={backToMap}
-                  className="rounded-md border border-border bg-elevated px-3.5 py-2 text-xs font-medium text-text-primary hover:border-text-muted transition-colors"
+                <motion.h2
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.18 }}
+                  className="mt-1 text-2xl font-bold tracking-tight text-text-primary"
                 >
-                  {t('victory.backToMap')}
-                </button>
-                {nextLevel && (
+                  {t('victory.title')}
+                </motion.h2>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.24 }}
+                  className="mt-1.5 text-sm text-text-secondary"
+                >
+                  {nextLevel ? t('victory.subtitle') : t('victory.allDone')}
+                </motion.p>
+
+                {victory.triggeredTips.length > 0 && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.3 }}
+                    className="mt-4 rounded-md border border-gh-amber/40 bg-gh-amber/10 p-3.5"
+                  >
+                    <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-gh-amber font-semibold">
+                      <Lightbulb className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      {t('victory.alternativeTitle')}
+                    </div>
+                    {victory.triggeredTips.map((tip) => (
+                      <p
+                        key={tip.messageKey}
+                        className="mt-1.5 text-xs leading-relaxed text-text-primary/90"
+                      >
+                        {t(tip.messageKey)}
+                      </p>
+                    ))}
+                  </motion.div>
+                )}
+
+                <div className="mt-6 flex items-center justify-end gap-2.5">
                   <button
                     type="button"
-                    onClick={() => openLevel(nextLevel.id)}
-                    className="inline-flex items-center gap-1 rounded-md bg-gh-green-btn px-4 py-2 text-xs font-semibold text-white hover:opacity-90 transition-opacity"
+                    onClick={backToMap}
+                    className="rounded-md border border-border bg-elevated px-3.5 py-2 text-xs font-medium text-text-primary hover:border-text-muted transition-colors"
                   >
-                    {t('victory.nextLevel')}
-                    <ChevronRight className="h-3.5 w-3.5" strokeWidth={2} />
+                    {t('victory.backToMap')}
                   </button>
-                )}
+                  {nextLevel && (
+                    <button
+                      type="button"
+                      onClick={() => openLevel(nextLevel.id)}
+                      className="inline-flex items-center gap-1 rounded-md border-b-[3px] border-[#1a6227] bg-gh-green-btn px-4 py-2 text-xs font-semibold text-white transition-all hover:brightness-110 active:translate-y-[1px]"
+                    >
+                      {t('victory.nextLevel')}
+                      <ChevronRight className="h-3.5 w-3.5" strokeWidth={2} />
+                    </button>
+                  )}
+                </div>
               </div>
             </motion.div>
           </motion.div>

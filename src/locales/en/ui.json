@@ -1,15 +1,19 @@
 {
   "brand": "REBASE ME",
-  "tagline": "Practice Git with real production scenarios — 100% client-side.",
   "levelMap": {
-    "title": "Level Map",
-    "subtitle": "Complete challenges in order to master version control workflows.",
+    "title": "Levels",
+    "subtitle": "",
     "levelLabel": "LVL",
     "start": "Start",
     "replay": "Replay",
     "locked": "Locked",
     "completed": "Completed",
-    "resetProgress": "Reset progress"
+    "current": "Current",
+    "resetProgress": "Reset progress",
+    "soon": "SOON",
+    "moreComing": "More challenges coming soon",
+    "fileEditingEnabled": "File editor",
+    "terminalOnly": "Terminal only"
   },
   "workspace": {
     "backToMap": "Map",
@@ -28,7 +32,12 @@
     "terminalWelcome": "Welcome to Rebase Me. Type `help` to list available commands.",
     "nextHint": "Next hint",
     "noHintsLeft": "All hints revealed",
-    "fileSaved": "File saved to workingTree."
+    "fileSaved": "File saved to workingTree.",
+    "mergeBadge": "MERGE",
+    "parentsLabel": "Parents",
+    "filesLabel": "Files",
+    "rootCommit": "root",
+    "clickToInspect": "Hover or click a commit to inspect its lineage"
   },
   "conflict": {
     "title": "Merge Conflict Detected",

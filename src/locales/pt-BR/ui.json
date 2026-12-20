@@ -1,15 +1,19 @@
 {
   "brand": "REBASE ME",
-  "tagline": "Treine Git com cenários reais de produção — 100% no navegador.",
   "levelMap": {
-    "title": "Mapa de Fases",
-    "subtitle": "Complete os desafios em ordem para dominar o fluxo de versionamento.",
+    "title": "Fases",
+    "subtitle": "",
     "levelLabel": "LVL",
     "start": "Iniciar",
     "replay": "Jogar novamente",
     "locked": "Bloqueada",
     "completed": "Concluída",
-    "resetProgress": "Zerar progresso"
+    "current": "Atual",
+    "resetProgress": "Zerar progresso",
+    "soon": "EM BREVE",
+    "moreComing": "Novos desafios em breve",
+    "fileEditingEnabled": "Editor de arquivos",
+    "terminalOnly": "Terminal puro"
   },
   "workspace": {
     "backToMap": "Mapa",
@@ -28,7 +32,12 @@
     "terminalWelcome": "Bem-vindo ao Rebase Me. Digite `help` para listar os comandos.",
     "nextHint": "Próxima dica",
     "noHintsLeft": "Todas as dicas reveladas",
-    "fileSaved": "Arquivo salvo no workingTree."
+    "fileSaved": "Arquivo salvo no workingTree.",
+    "mergeBadge": "MERGE",
+    "parentsLabel": "Pais",
+    "filesLabel": "Arquivos",
+    "rootCommit": "root",
+    "clickToInspect": "Passe ou clique em um commit para inspecionar a linhagem"
   },
   "conflict": {
     "title": "Conflito de Merge Detectado",
