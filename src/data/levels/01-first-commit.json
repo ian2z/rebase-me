@@ -1,0 +1,53 @@
+{
+  "id": "01-first-commit",
+  "order": 1,
+  "titleKey": "levels.01.title",
+  "descriptionKey": "levels.01.description",
+  "hintsKeys": [
+    "levels.01.hints.0",
+    "levels.01.hints.1",
+    "levels.01.hints.2"
+  ],
+  "features": {
+    "allowFileEditing": false
+  },
+  "initialState": {
+    "commits": {
+      "c100001": {
+        "id": "c100001",
+        "parents": [],
+        "message": "chore: initial commit",
+        "tree": {
+          "README.md": "# Rebase Me\n\nPractice Git in real production scenarios.\n"
+        },
+        "timestamp": 1700000100
+      }
+    },
+    "branches": {
+      "main": "c100001"
+    },
+    "head": {
+      "type": "branch",
+      "ref": "main"
+    },
+    "workingTree": {
+      "README.md": "# Rebase Me\n\nPractice Git in real production scenarios.\n",
+      "index.html": "<!doctype html>\n<html>\n  <body><h1>Hello, Git!</h1></body>\n</html>\n"
+    },
+    "staged": {},
+    "conflicts": {},
+    "stashes": []
+  },
+  "goal": {
+    "headOnBranch": "main",
+    "branches": {
+      "main": {
+        "mustExist": true,
+        "matchesTree": {
+          "index.html": "<!doctype html>\n<html>\n  <body><h1>Hello, Git!</h1></body>\n</html>"
+        }
+      }
+    },
+    "noConflicts": true
+  }
+}

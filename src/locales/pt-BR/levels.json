@@ -1,0 +1,33 @@
+{
+  "levels": {
+    "01": {
+      "title": "Seu Primeiro Commit",
+      "description": "O arquivo index.html foi criado no diretório de trabalho, mas ainda não está versionado. Adicione-o à área de stage e faça o commit na branch main.",
+      "hints": [
+        "Use `git status` para inspecionar o arquivo não rastreado.",
+        "Adicione o arquivo com `git add index.html` (ou `git add .`).",
+        "Finalize com `git commit -m \"feat: add index page\"`."
+      ]
+    },
+    "02": {
+      "title": "Branch e Merge",
+      "description": "Crie a branch `feat/header`, faça um commit nela adicionando um cabeçalho (com a palavra \"header\" na mensagem) e integre as mudanças na branch `main`.",
+      "hints": [
+        "Crie e troque para a branch com `git switch -c feat/header` (ou `git checkout -b feat/header`).",
+        "Crie um arquivo: `echo \"<header>Nav</header>\" > header.html`.",
+        "Faça stage e commit: `git add header.html` e `git commit -m \"feat: add header\"`.",
+        "Volte para `main` (`git checkout main`) e rode `git merge feat/header`."
+      ]
+    },
+    "03": {
+      "title": "Resolvendo Conflitos",
+      "description": "As branches `main` e `feat/api-port` alteraram `config.js` de forma divergente. Integre `feat/api-port` em `main` resolvendo o conflito de 3 vias. Você pode usar `merge` ou `rebase`.",
+      "hints": [
+        "Estando em `main`, execute `git merge feat/api-port` para disparar o resolvedor de conflitos.",
+        "No modal, escolha uma das opções rápidas ou edite manualmente e clique em Confirmar.",
+        "Depois rode `git add config.js` e finalize com `git merge --continue` (ou `git commit -m \"merge: api port\"`)."
+      ],
+      "alternativeTipMerge": "Boa! Você resolveu com `merge` (criando um merge commit com 2 pais). Em times que preferem histórico linear, também é possível resolver fazendo `git rebase main` dentro de `feat/api-port` antes de atualizar a `main`."
+    }
+  }
+}

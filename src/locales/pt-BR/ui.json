@@ -1,0 +1,60 @@
+{
+  "brand": "REBASE ME",
+  "tagline": "Treine Git com cenários reais de produção — 100% no navegador.",
+  "levelMap": {
+    "title": "Mapa de Fases",
+    "subtitle": "Complete os desafios em ordem para dominar o fluxo de versionamento.",
+    "levelLabel": "LVL",
+    "start": "Iniciar",
+    "replay": "Jogar novamente",
+    "locked": "Bloqueada",
+    "completed": "Concluída",
+    "resetProgress": "Zerar progresso"
+  },
+  "workspace": {
+    "backToMap": "Mapa",
+    "hints": "Dicas",
+    "hideHints": "Ocultar dicas",
+    "undo": "Undo",
+    "reset": "Reset",
+    "tabTerminal": "Terminal",
+    "tabFiles": "Files",
+    "missionLabel": "MISSÃO",
+    "graphTitle": "GRAFO DE COMMITS",
+    "detachedHead": "HEAD destacado",
+    "pendingMerge": "Merge em andamento",
+    "pendingRebase": "Rebase em andamento",
+    "terminalPlaceholder": "Digite um comando git ou 'help'...",
+    "terminalWelcome": "Bem-vindo ao Rebase Me. Digite `help` para listar os comandos.",
+    "nextHint": "Próxima dica",
+    "noHintsLeft": "Todas as dicas reveladas",
+    "fileSaved": "Arquivo salvo no workingTree."
+  },
+  "conflict": {
+    "title": "Conflito de Merge Detectado",
+    "subtitle": "Resolva o arquivo abaixo antes de continuar.",
+    "fileLabel": "Arquivo",
+    "acceptCurrent": "Accept Current (Ours)",
+    "acceptIncoming": "Accept Incoming (Theirs)",
+    "acceptBoth": "Accept Both",
+    "markersWarning": "Remova todos os marcadores <<<<<<<, ======= e >>>>>>> antes de confirmar.",
+    "confirm": "Confirmar resolução",
+    "nextStepMerge": "Conflito resolvido! Rode `git add {{file}}` e depois `git commit` ou `git merge --continue`.",
+    "nextStepRebase": "Conflito resolvido! Rode `git add {{file}}` e depois `git rebase --continue`."
+  },
+  "victory": {
+    "title": "Fase Concluída",
+    "subtitle": "Você alcançou o estado esperado do repositório.",
+    "alternativeTitle": "Dica de alternativa",
+    "nextLevel": "Próxima fase",
+    "backToMap": "Voltar ao mapa",
+    "allDone": "Todas as fases do MVP foram concluídas!"
+  },
+  "files": {
+    "empty": "Nenhum arquivo no working tree.",
+    "save": "Salvar arquivo",
+    "modified": "modificado",
+    "staged": "staged",
+    "conflict": "conflito"
+  }
+}

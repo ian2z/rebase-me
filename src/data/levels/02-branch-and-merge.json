@@ -1,0 +1,56 @@
+{
+  "id": "02-branch-and-merge",
+  "order": 2,
+  "titleKey": "levels.02.title",
+  "descriptionKey": "levels.02.description",
+  "hintsKeys": [
+    "levels.02.hints.0",
+    "levels.02.hints.1",
+    "levels.02.hints.2",
+    "levels.02.hints.3"
+  ],
+  "features": {
+    "allowFileEditing": false
+  },
+  "initialState": {
+    "commits": {
+      "c200001": {
+        "id": "c200001",
+        "parents": [],
+        "message": "chore: initial project structure",
+        "tree": {
+          "README.md": "# Web App\n",
+          "styles.css": "body { background: #0d1117; }\n"
+        },
+        "timestamp": 1700000200
+      }
+    },
+    "branches": {
+      "main": "c200001"
+    },
+    "head": {
+      "type": "branch",
+      "ref": "main"
+    },
+    "workingTree": {
+      "README.md": "# Web App\n",
+      "styles.css": "body { background: #0d1117; }\n"
+    },
+    "staged": {},
+    "conflicts": {},
+    "stashes": []
+  },
+  "goal": {
+    "headOnBranch": "main",
+    "branches": {
+      "feat/header": {
+        "mustExist": true
+      },
+      "main": {
+        "mustExist": true,
+        "mustContainCommitMessages": ["header"]
+      }
+    },
+    "noConflicts": true
+  }
+}

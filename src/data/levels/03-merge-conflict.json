@@ -1,0 +1,79 @@
+{
+  "id": "03-merge-conflict",
+  "order": 3,
+  "titleKey": "levels.03.title",
+  "descriptionKey": "levels.03.description",
+  "hintsKeys": [
+    "levels.03.hints.0",
+    "levels.03.hints.1",
+    "levels.03.hints.2"
+  ],
+  "alternativeTips": [
+    {
+      "triggerAction": "merge",
+      "messageKey": "levels.03.alternativeTipMerge"
+    }
+  ],
+  "features": {
+    "allowFileEditing": true
+  },
+  "initialState": {
+    "commits": {
+      "c300001": {
+        "id": "c300001",
+        "parents": [],
+        "message": "chore: initial config",
+        "tree": {
+          "config.js": "export const ENV = \"development\";\nexport const PORT = 3000;\n",
+          "README.md": "# API Service\n"
+        },
+        "timestamp": 1700000300
+      },
+      "c300002": {
+        "id": "c300002",
+        "parents": ["c300001"],
+        "message": "fix: set production port to 8080",
+        "tree": {
+          "config.js": "export const ENV = \"production\";\nexport const PORT = 8080;\n",
+          "README.md": "# API Service\n"
+        },
+        "timestamp": 1700000310
+      },
+      "c300003": {
+        "id": "c300003",
+        "parents": ["c300001"],
+        "message": "feat: configure api port 4000",
+        "tree": {
+          "config.js": "export const ENV = \"staging\";\nexport const PORT = 4000;\n",
+          "README.md": "# API Service\n"
+        },
+        "timestamp": 1700000320
+      }
+    },
+    "branches": {
+      "main": "c300002",
+      "feat/api-port": "c300003"
+    },
+    "head": {
+      "type": "branch",
+      "ref": "main"
+    },
+    "workingTree": {
+      "config.js": "export const ENV = \"production\";\nexport const PORT = 8080;\n",
+      "README.md": "# API Service\n"
+    },
+    "staged": {},
+    "conflicts": {},
+    "stashes": []
+  },
+  "goal": {
+    "headOnBranch": "main",
+    "branches": {
+      "main": {
+        "mustExist": true,
+        "mustContainCommitMessages": ["api port"]
+      }
+    },
+    "noConflicts": true
+  }
+}

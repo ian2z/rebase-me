@@ -1,0 +1,60 @@
+{
+  "brand": "REBASE ME",
+  "tagline": "Practice Git with real production scenarios — 100% client-side.",
+  "levelMap": {
+    "title": "Level Map",
+    "subtitle": "Complete challenges in order to master version control workflows.",
+    "levelLabel": "LVL",
+    "start": "Start",
+    "replay": "Replay",
+    "locked": "Locked",
+    "completed": "Completed",
+    "resetProgress": "Reset progress"
+  },
+  "workspace": {
+    "backToMap": "Map",
+    "hints": "Hints",
+    "hideHints": "Hide hints",
+    "undo": "Undo",
+    "reset": "Reset",
+    "tabTerminal": "Terminal",
+    "tabFiles": "Files",
+    "missionLabel": "MISSION",
+    "graphTitle": "COMMIT GRAPH",
+    "detachedHead": "detached HEAD",
+    "pendingMerge": "Merge in progress",
+    "pendingRebase": "Rebase in progress",
+    "terminalPlaceholder": "Type a git command or 'help'...",
+    "terminalWelcome": "Welcome to Rebase Me. Type `help` to list available commands.",
+    "nextHint": "Next hint",
+    "noHintsLeft": "All hints revealed",
+    "fileSaved": "File saved to workingTree."
+  },
+  "conflict": {
+    "title": "Merge Conflict Detected",
+    "subtitle": "Resolve the file below before continuing.",
+    "fileLabel": "File",
+    "acceptCurrent": "Accept Current (Ours)",
+    "acceptIncoming": "Accept Incoming (Theirs)",
+    "acceptBoth": "Accept Both",
+    "markersWarning": "Remove all <<<<<<<, =======, and >>>>>>> markers before confirming.",
+    "confirm": "Confirm resolution",
+    "nextStepMerge": "Conflict resolved! Run `git add {{file}}` then `git commit` or `git merge --continue`.",
+    "nextStepRebase": "Conflict resolved! Run `git add {{file}}` then `git rebase --continue`."
+  },
+  "victory": {
+    "title": "Level Complete",
+    "subtitle": "You reached the expected repository state.",
+    "alternativeTitle": "Alternative approach",
+    "nextLevel": "Next level",
+    "backToMap": "Back to map",
+    "allDone": "All MVP levels completed!"
+  },
+  "files": {
+    "empty": "No files in working tree.",
+    "save": "Save file",
+    "modified": "modified",
+    "staged": "staged",
+    "conflict": "conflict"
+  }
+}

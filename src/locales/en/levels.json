@@ -1,0 +1,33 @@
+{
+  "levels": {
+    "01": {
+      "title": "Your First Commit",
+      "description": "The file index.html exists in your working directory, but it is not tracked yet. Stage it and create your first commit on the main branch.",
+      "hints": [
+        "Run `git status` to inspect the untracked file.",
+        "Stage it with `git add index.html` (or `git add .`).",
+        "Finish with `git commit -m \"feat: add index page\"`."
+      ]
+    },
+    "02": {
+      "title": "Branch and Merge",
+      "description": "Create a `feat/header` branch, commit a header change (with the word \"header\" in the commit message), and integrate it back into `main`.",
+      "hints": [
+        "Create and switch to the branch with `git switch -c feat/header` (or `git checkout -b feat/header`).",
+        "Create a file: `echo \"<header>Nav</header>\" > header.html`.",
+        "Stage and commit: `git add header.html` and `git commit -m \"feat: add header\"`.",
+        "Switch back to `main` (`git checkout main`) and run `git merge feat/header`."
+      ]
+    },
+    "03": {
+      "title": "Resolving Conflicts",
+      "description": "Branches `main` and `feat/api-port` modified `config.js` differently. Integrate `feat/api-port` into `main` by resolving the 3-way conflict. You can use `merge` or `rebase`.",
+      "hints": [
+        "While on `main`, run `git merge feat/api-port` to trigger the conflict resolver.",
+        "In the modal, pick a quick action or edit manually, then click Confirm.",
+        "Then run `git add config.js` and finish with `git merge --continue` (or `git commit -m \"merge: api port\"`)."
+      ],
+      "alternativeTipMerge": "Nice! You resolved this with `merge` (creating a 2-parent merge commit). On teams that prefer a linear history, you can also run `git rebase main` from `feat/api-port` before updating `main`."
+    }
+  }
+}
