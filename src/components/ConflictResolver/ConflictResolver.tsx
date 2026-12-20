@@ -60,7 +60,7 @@ export const ConflictResolver: React.FC = () => {
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.96, opacity: 0, y: 8 }}
             transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-            className="flex w-full max-w-2xl flex-col rounded-md border border-border bg-surface"
+            className="flex w-full max-w-2xl flex-col rounded-sm border border-border bg-surface"
           >
             {/* Header */}
             <div className="flex items-start justify-between border-b border-border px-5 py-4">
@@ -88,21 +88,21 @@ export const ConflictResolver: React.FC = () => {
               <button
                 type="button"
                 onClick={handleAcceptCurrent}
-                className="rounded-md border border-gh-blue/50 bg-gh-blue/10 px-3 py-1.5 text-xs font-medium text-gh-blue hover:bg-gh-blue/20 transition-colors"
+                className="rounded-sm border border-gh-blue/50 bg-gh-blue/10 px-3 py-1.5 font-mono text-xs font-medium text-gh-blue hover:bg-gh-blue/20 transition-colors"
               >
                 {t('conflict.acceptCurrent')}
               </button>
               <button
                 type="button"
                 onClick={handleAcceptIncoming}
-                className="rounded-md border border-gh-green/50 bg-gh-green/10 px-3 py-1.5 text-xs font-medium text-gh-green hover:bg-gh-green/20 transition-colors"
+                className="rounded-sm border border-gh-green/50 bg-gh-green/10 px-3 py-1.5 font-mono text-xs font-medium text-gh-green hover:bg-gh-green/20 transition-colors"
               >
                 {t('conflict.acceptIncoming')}
               </button>
               <button
                 type="button"
                 onClick={handleAcceptBoth}
-                className="rounded-md border border-border bg-elevated px-3 py-1.5 text-xs font-medium text-text-primary hover:border-text-muted transition-colors"
+                className="rounded-sm border border-border bg-elevated px-3 py-1.5 font-mono text-xs font-medium text-text-primary hover:border-text-muted transition-colors"
               >
                 {t('conflict.acceptBoth')}
               </button>
@@ -130,7 +130,7 @@ export const ConflictResolver: React.FC = () => {
                 type="button"
                 disabled={markersPresent}
                 onClick={handleConfirm}
-                className="inline-flex items-center gap-1.5 rounded-md bg-gh-green-btn px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-gh-green-btn px-4 py-2 text-xs font-semibold text-white transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Check className="h-3.5 w-3.5" strokeWidth={2} />
                 {t('conflict.confirm')}

@@ -37,7 +37,19 @@
     "parentsLabel": "Parents",
     "filesLabel": "Files",
     "rootCommit": "root",
-    "clickToInspect": "Hover or click a commit to inspect its lineage"
+    "clickToInspect": "Select a commit to inspect its lineage",
+    "objectivesLabel": "OBJECTIVES",
+    "tabCompleteHint": "Tab to complete",
+    "stepsLabel": "COMMANDS"
+  },
+  "checks": {
+    "branchExists": "Branch {{branch}} exists",
+    "branchAbsent": "Branch {{branch}} removed",
+    "fileMatches": "{{file}} committed on {{branch}}",
+    "commitMessage": "Commit \"{{message}}\" on {{branch}}",
+    "headOnBranch": "HEAD on {{branch}}",
+    "noMergeCommits": "Linear history (no merge commits)",
+    "noConflicts": "No pending conflicts"
   },
   "conflict": {
     "title": "Merge Conflict Detected",

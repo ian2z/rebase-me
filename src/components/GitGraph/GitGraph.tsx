@@ -62,10 +62,10 @@ export const GitGraph: React.FC<GitGraphProps> = ({
   return (
     <div className="flex h-full flex-col bg-canvas">
       {/* Top Graph Header */}
-      <div className="flex min-h-10 shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border bg-surface px-4 py-1.5">
+      <div className="flex min-h-10 shrink-0 flex-wrap items-center justify-between gap-2 border-b border-border bg-surface px-5 py-1.5">
         <div className="flex items-center gap-2">
           <GitBranch className="h-3.5 w-3.5 text-text-secondary" strokeWidth={1.5} />
-          <span className="font-mono text-xs uppercase tracking-wider text-text-secondary">
+          <span className="swiss-kicker text-text-secondary">
             {t('workspace.graphTitle')}
           </span>
         </div>
@@ -74,7 +74,7 @@ export const GitGraph: React.FC<GitGraphProps> = ({
           {laneBadges.map(([lane, info]) => (
             <span
               key={lane}
-              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-canvas px-2 py-0.5 text-text-secondary"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-border bg-canvas px-2 py-0.5 text-text-secondary"
             >
               <span
                 className="h-2 w-2 rounded-full"
@@ -87,7 +87,7 @@ export const GitGraph: React.FC<GitGraphProps> = ({
             <motion.span
               animate={{ opacity: [1, 0.55, 1] }}
               transition={{ duration: 1.4, repeat: Infinity }}
-              className="rounded-md border border-gh-amber/60 bg-gh-amber/15 px-2 py-0.5 text-gh-amber"
+              className="rounded-sm border border-gh-amber/60 bg-gh-amber/15 px-2 py-0.5 text-gh-amber"
             >
               {repoState.pendingOperation.type === 'merge'
                 ? t('workspace.pendingMerge')
@@ -335,7 +335,7 @@ export const GitGraph: React.FC<GitGraphProps> = ({
                   onClick={() =>
                     setSelectedId((prev) => (prev === node.id ? null : node.id))
                   }
-                  className={`absolute left-0 right-1 flex cursor-pointer items-center gap-3 rounded-md border px-3 transition-colors ${
+                  className={`absolute left-0 right-1 flex cursor-pointer items-center gap-3 rounded-sm border px-3 transition-colors ${
                     isSelected
                       ? 'border-gh-blue/50 bg-elevated/80'
                       : node.isMerge
@@ -348,7 +348,7 @@ export const GitGraph: React.FC<GitGraphProps> = ({
                     marginTop: layout.nodes.length === 0 ? PADDING_TOP : 0,
                   }}
                 >
-                  <span className="shrink-0 rounded bg-canvas px-1.5 py-0.5 font-mono text-[11px] text-text-muted border border-border-muted">
+                  <span className="shrink-0 rounded-sm bg-canvas px-1.5 py-0.5 font-mono text-[11px] tabular-nums text-text-muted border border-border-muted">
                     {node.shortId}
                   </span>
 

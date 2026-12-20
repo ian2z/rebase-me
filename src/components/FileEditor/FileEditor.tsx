@@ -86,7 +86,7 @@ export const FileEditor: React.FC = () => {
           <button
             type="button"
             onClick={handleSave}
-            className="inline-flex items-center gap-1.5 rounded-md bg-gh-green-btn px-2.5 py-1 text-xs font-medium text-white hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-gh-green-btn px-3 py-1 font-mono text-xs font-medium text-white transition-all hover:brightness-110"
           >
             <Save className="h-3.5 w-3.5" strokeWidth={1.5} />
             {t('files.save')}

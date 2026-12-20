@@ -280,5 +280,7 @@ describe('evaluateGoal', () => {
     expect(res.passed).toBe(true);
     expect(res.triggeredTips).toHaveLength(1);
     expect(res.triggeredTips[0].messageKey).toBe('levels.03.tip_rebase');
+    expect(res.checks.length).toBeGreaterThan(0);
+    expect(res.checks.every((c) => c.passed)).toBe(true);
   });
 });

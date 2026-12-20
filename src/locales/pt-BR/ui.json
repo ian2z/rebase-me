@@ -37,7 +37,19 @@
     "parentsLabel": "Pais",
     "filesLabel": "Arquivos",
     "rootCommit": "root",
-    "clickToInspect": "Passe ou clique em um commit para inspecionar a linhagem"
+    "clickToInspect": "Selecione um commit para inspecionar a linhagem",
+    "objectivesLabel": "OBJETIVOS",
+    "tabCompleteHint": "Tab completa",
+    "stepsLabel": "COMANDOS"
+  },
+  "checks": {
+    "branchExists": "Branch {{branch}} existe",
+    "branchAbsent": "Branch {{branch}} removida",
+    "fileMatches": "{{file}} commitado em {{branch}}",
+    "commitMessage": "Commit \"{{message}}\" em {{branch}}",
+    "headOnBranch": "HEAD em {{branch}}",
+    "noMergeCommits": "Histórico linear (sem merge commits)",
+    "noConflicts": "Sem conflitos pendentes"
   },
   "conflict": {
     "title": "Conflito de Merge Detectado",
