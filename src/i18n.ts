@@ -31,4 +31,8 @@ i18n.use(initReactI18next).init({
   },
 });
 
+if (typeof document !== 'undefined') {
+  document.documentElement.lang = saved.language;
+}
+
 export default i18n;

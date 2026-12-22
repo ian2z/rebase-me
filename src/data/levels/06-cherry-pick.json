@@ -1,0 +1,86 @@
+{
+  "id": "06-cherry-pick",
+  "order": 6,
+  "titleKey": "levels.06.title",
+  "descriptionKey": "levels.06.description",
+  "hintsKeys": [
+    "levels.06.hints.0",
+    "levels.06.hints.1"
+  ],
+  "features": {
+    "allowFileEditing": false
+  },
+  "initialState": {
+    "commits": {
+      "c600001": {
+        "id": "c600001",
+        "parents": [],
+        "message": "chore: initial billing",
+        "tree": {
+          "README.md": "# Billing\n"
+        },
+        "timestamp": 1700000600
+      },
+      "c600002": {
+        "id": "c600002",
+        "parents": ["c600001"],
+        "message": "chore: add health endpoint",
+        "tree": {
+          "README.md": "# Billing\n",
+          "health.js": "export const ok = true;\n"
+        },
+        "timestamp": 1700000610
+      },
+      "c600003": {
+        "id": "c600003",
+        "parents": ["c600001"],
+        "message": "feat: draft checkout ui",
+        "tree": {
+          "README.md": "# Billing\n",
+          "checkout.html": "<div>WIP</div>\n"
+        },
+        "timestamp": 1700000620
+      },
+      "c600004": {
+        "id": "c600004",
+        "parents": ["c600003"],
+        "message": "fix: round currency decimals",
+        "tree": {
+          "README.md": "# Billing\n",
+          "checkout.html": "<div>WIP</div>\n",
+          "money.js": "export const round = (n) => Math.round(n * 100) / 100;\n"
+        },
+        "timestamp": 1700000630
+      }
+    },
+    "branches": {
+      "main": "c600002",
+      "feat/payments": "c600004"
+    },
+    "head": {
+      "type": "branch",
+      "ref": "main"
+    },
+    "workingTree": {
+      "README.md": "# Billing\n",
+      "health.js": "export const ok = true;\n"
+    },
+    "staged": {},
+    "conflicts": {},
+    "stashes": []
+  },
+  "goal": {
+    "headOnBranch": "main",
+    "branches": {
+      "main": {
+        "mustExist": true,
+        "mustContainCommitMessages": ["round currency"],
+        "matchesTree": {
+          "money.js": "export const round = (n) => Math.round(n * 100) / 100;"
+        }
+      }
+    },
+    "noMergeCommits": true,
+    "noConflicts": true
+  }
+}

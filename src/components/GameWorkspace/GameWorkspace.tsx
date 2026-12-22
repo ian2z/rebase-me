@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft,
@@ -51,6 +51,10 @@ export const GameWorkspace: React.FC = () => {
 
   const [activeTab, setActiveTab] = useState<'terminal' | 'files'>('terminal');
   const [missionOpen, setMissionOpen] = useState(true);
+
+  useEffect(() => {
+    setActiveTab('terminal');
+  }, [activeLevel?.id]);
 
   const liveChecks = useMemo(() => {
     if (!activeLevel || !repoState) return [];

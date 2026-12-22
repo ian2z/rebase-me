@@ -52,7 +52,30 @@ interface GameStore {
 let entrySeq = 1;
 const nextEntryId = () => `log-${entrySeq++}`;
 
-const initialProgress = progressStore.load();
+const rawInitialProgress = progressStore.load();
+
+// Ensure any newly added level immediately following a completed level is unlocked
+function reconcileUnlocked(completed: string[], unlocked: string[]): string[] {
+  const set = new Set<string>(unlocked);
+  if (LEVELS[0]) set.add(LEVELS[0].id);
+  for (const id of completed) {
+    set.add(id);
+    const lvl = getLevelById(id);
+    if (lvl) {
+      const next = LEVELS.find((l) => l.order === lvl.order + 1);
+      if (next) set.add(next.id);
+    }
+  }
+  return Array.from(set);
+}
+
+const initialProgress = {
+  ...rawInitialProgress,
+  unlockedLevelIds: reconcileUnlocked(
+    rawInitialProgress.completedLevelIds,
+    rawInitialProgress.unlockedLevelIds
+  ),
+};
 
 function getPromptBranch(state: RepoState): string {
   return state.head.type === 'branch'
@@ -78,6 +101,9 @@ export const useGameStore = create<GameStore>((set, get) => ({
 
   setLanguage: (lang) => {
     i18n.changeLanguage(lang);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = lang;
+    }
     const { completedLevelIds, unlockedLevelIds } = get();
     progressStore.save({ completedLevelIds, unlockedLevelIds, language: lang });
     set({ language: lang });
@@ -271,6 +297,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
     set({
       repoState: cloneState(activeLevel.initialState),
       undoStack: [],
+      commandHistory: [],
       actionsUsed: [],
       terminalLog: [
         {

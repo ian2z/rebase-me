@@ -1,0 +1,60 @@
+{
+  "id": "05-stash-and-switch",
+  "order": 5,
+  "titleKey": "levels.05.title",
+  "descriptionKey": "levels.05.description",
+  "hintsKeys": [
+    "levels.05.hints.0",
+    "levels.05.hints.1",
+    "levels.05.hints.2",
+    "levels.05.hints.3"
+  ],
+  "features": {
+    "allowFileEditing": false
+  },
+  "initialState": {
+    "commits": {
+      "c500001": {
+        "id": "c500001",
+        "parents": [],
+        "message": "chore: initial app",
+        "tree": {
+          "README.md": "# App\n",
+          "search.js": "export const query = \"\";\n"
+        },
+        "timestamp": 1700000500
+      }
+    },
+    "branches": {
+      "main": "c500001",
+      "feat/search": "c500001"
+    },
+    "head": {
+      "type": "branch",
+      "ref": "feat/search"
+    },
+    "workingTree": {
+      "README.md": "# App\n",
+      "search.js": "export const query = \"git\";\n"
+    },
+    "staged": {},
+    "conflicts": {},
+    "stashes": []
+  },
+  "goal": {
+    "branches": {
+      "main": {
+        "mustExist": true,
+        "mustContainCommitMessages": ["fix"]
+      },
+      "feat/search": {
+        "mustExist": true,
+        "mustContainCommitMessages": ["search"],
+        "matchesTree": {
+          "search.js": "export const query = \"git\";"
+        }
+      }
+    },
+    "noConflicts": true
+  }
+}

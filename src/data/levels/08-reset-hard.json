@@ -1,0 +1,63 @@
+{
+  "id": "08-reset-hard",
+  "order": 8,
+  "titleKey": "levels.08.title",
+  "descriptionKey": "levels.08.description",
+  "hintsKeys": [
+    "levels.08.hints.0",
+    "levels.08.hints.1"
+  ],
+  "features": {
+    "allowFileEditing": false
+  },
+  "initialState": {
+    "commits": {
+      "c800001": {
+        "id": "c800001",
+        "parents": [],
+        "message": "feat: stable release",
+        "tree": {
+          "version.txt": "1.0.0\n"
+        },
+        "timestamp": 1700000800
+      },
+      "c800002": {
+        "id": "c800002",
+        "parents": ["c800001"],
+        "message": "chore: broken experiment",
+        "tree": {
+          "version.txt": "0.0.0-broken\n",
+          "broken.tmp": "oops\n"
+        },
+        "timestamp": 1700000810
+      }
+    },
+    "branches": {
+      "main": "c800001",
+      "exp/cache": "c800002"
+    },
+    "head": {
+      "type": "branch",
+      "ref": "exp/cache"
+    },
+    "workingTree": {
+      "version.txt": "0.0.0-broken\n",
+      "broken.tmp": "oops\n"
+    },
+    "staged": {},
+    "conflicts": {},
+    "stashes": []
+  },
+  "goal": {
+    "headOnBranch": "exp/cache",
+    "branches": {
+      "exp/cache": {
+        "mustExist": true,
+        "matchesTree": {
+          "version.txt": "1.0.0"
+        }
+      }
+    },
+    "noConflicts": true
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "07-revert-mistake",
+  "order": 7,
+  "titleKey": "levels.07.title",
+  "descriptionKey": "levels.07.description",
+  "hintsKeys": [
+    "levels.07.hints.0",
+    "levels.07.hints.1"
+  ],
+  "features": {
+    "allowFileEditing": false
+  },
+  "initialState": {
+    "commits": {
+      "c700001": {
+        "id": "c700001",
+        "parents": [],
+        "message": "chore: initial config",
+        "tree": {
+          "app.config.js": "export const DEBUG = false;\n"
+        },
+        "timestamp": 1700000700
+      },
+      "c700002": {
+        "id": "c700002",
+        "parents": ["c700001"],
+        "message": "feat: enable debug logs",
+        "tree": {
+          "app.config.js": "export const DEBUG = true;\n"
+        },
+        "timestamp": 1700000710
+      }
+    },
+    "branches": {
+      "main": "c700002"
+    },
+    "head": {
+      "type": "branch",
+      "ref": "main"
+    },
+    "workingTree": {
+      "app.config.js": "export const DEBUG = true;\n"
+    },
+    "staged": {},
+    "conflicts": {},
+    "stashes": []
+  },
+  "goal": {
+    "headOnBranch": "main",
+    "branches": {
+      "main": {
+        "mustExist": true,
+        "mustContainCommitMessages": ["revert"],
+        "matchesTree": {
+          "app.config.js": "export const DEBUG = false;"
+        }
+      }
+    },
+    "noConflicts": true
+  }
+}

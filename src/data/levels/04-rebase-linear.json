@@ -1,0 +1,77 @@
+{
+  "id": "04-rebase-linear",
+  "order": 4,
+  "titleKey": "levels.04.title",
+  "descriptionKey": "levels.04.description",
+  "hintsKeys": [
+    "levels.04.hints.0",
+    "levels.04.hints.1"
+  ],
+  "features": {
+    "allowFileEditing": false
+  },
+  "initialState": {
+    "commits": {
+      "c400001": {
+        "id": "c400001",
+        "parents": [],
+        "message": "chore: initial site",
+        "tree": {
+          "README.md": "# Site\n"
+        },
+        "timestamp": 1700000400
+      },
+      "c400002": {
+        "id": "c400002",
+        "parents": ["c400001"],
+        "message": "fix: update readme title",
+        "tree": {
+          "README.md": "# Rebase Me Site\n"
+        },
+        "timestamp": 1700000410
+      },
+      "c400003": {
+        "id": "c400003",
+        "parents": ["c400001"],
+        "message": "feat: add footer section",
+        "tree": {
+          "README.md": "# Site\n",
+          "footer.html": "<footer>© 2026</footer>\n"
+        },
+        "timestamp": 1700000420
+      }
+    },
+    "branches": {
+      "main": "c400002",
+      "feat/footer": "c400003"
+    },
+    "head": {
+      "type": "branch",
+      "ref": "feat/footer"
+    },
+    "workingTree": {
+      "README.md": "# Site\n",
+      "footer.html": "<footer>© 2026</footer>\n"
+    },
+    "staged": {},
+    "conflicts": {},
+    "stashes": []
+  },
+  "goal": {
+    "headOnBranch": "feat/footer",
+    "branches": {
+      "main": {
+        "mustExist": true
+      },
+      "feat/footer": {
+        "mustExist": true,
+        "matchesTree": {
+          "README.md": "# Rebase Me Site",
+          "footer.html": "<footer>© 2026</footer>"
+        }
+      }
+    },
+    "noMergeCommits": true,
+    "noConflicts": true
+  }
+}

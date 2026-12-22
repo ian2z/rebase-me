@@ -1,0 +1,63 @@
+{
+  "id": "09-delete-branch",
+  "order": 9,
+  "titleKey": "levels.09.title",
+  "descriptionKey": "levels.09.description",
+  "hintsKeys": [
+    "levels.09.hints.0",
+    "levels.09.hints.1"
+  ],
+  "features": {
+    "allowFileEditing": false
+  },
+  "initialState": {
+    "commits": {
+      "c900001": {
+        "id": "c900001",
+        "parents": [],
+        "message": "chore: initial brand assets",
+        "tree": {
+          "README.md": "# Brand\n"
+        },
+        "timestamp": 1700000900
+      },
+      "c900002": {
+        "id": "c900002",
+        "parents": ["c900001"],
+        "message": "feat: add logo",
+        "tree": {
+          "README.md": "# Brand\n",
+          "logo.svg": "<svg></svg>\n"
+        },
+        "timestamp": 1700000910
+      }
+    },
+    "branches": {
+      "main": "c900002",
+      "feat/logo": "c900002"
+    },
+    "head": {
+      "type": "branch",
+      "ref": "feat/logo"
+    },
+    "workingTree": {
+      "README.md": "# Brand\n",
+      "logo.svg": "<svg></svg>\n"
+    },
+    "staged": {},
+    "conflicts": {},
+    "stashes": []
+  },
+  "goal": {
+    "headOnBranch": "main",
+    "branches": {
+      "main": {
+        "mustExist": true
+      },
+      "feat/logo": {
+        "mustExist": false
+      }
+    },
+    "noConflicts": true
+  }
+}

@@ -28,6 +28,65 @@
         "Depois rode `git add config.js` e finalize com `git merge --continue` (ou `git commit -m \"merge: api port\"`)."
       ],
       "alternativeTipMerge": "Boa! Você resolveu com `merge` (criando um merge commit com 2 pais). Em times que preferem histórico linear, também é possível resolver fazendo `git rebase main` dentro de `feat/api-port` antes de atualizar a `main`."
+    },
+    "04": {
+      "title": "Rebase Linear",
+      "description": "A branch `main` avançou enquanto você trabalhava em `feat/footer`. Reaplique seus commits no topo de `main` mantendo o histórico linear (sem merge commits).",
+      "hints": [
+        "Você já está em `feat/footer`. Rode `git rebase main`.",
+        "Confira o grafo com `git log --oneline`: `feat/footer` agora parte do commit mais recente da `main`."
+      ]
+    },
+    "05": {
+      "title": "Stash e Troca Rápida",
+      "description": "Você tem alterações não commitadas em `search.js` dentro de `feat/search`, mas precisa aplicar um fix rápido na `main`. Guarde o rascunho no stash, faça um commit de fix na `main`, volte para `feat/search`, restaure o stash e faça o commit.",
+      "hints": [
+        "Rode `git stash` para guardar as mudanças de `search.js`.",
+        "Troque para `main` (`git switch main`), crie um arquivo (`echo \"ok\" > hotfix.txt`), adicione e commite com `fix` na mensagem.",
+        "Volte para `feat/search` (`git switch feat/search`) e rode `git stash pop`.",
+        "Finalize com `git add search.js` e `git commit -m \"feat: add search query\"`."
+      ]
+    },
+    "06": {
+      "title": "Cherry-Pick Cirúrgico",
+      "description": "A branch `feat/payments` ainda tem código em rascunho (`checkout.html`), mas contém uma correção urgente em `money.js` (`c600004`). Traga apenas esse commit para a `main` sem fazer merge.",
+      "hints": [
+        "Rode `git cherry-pick c600004` estando na branch `main`.",
+        "Verifique com `git log --oneline` que `main` recebeu apenas a correção sem merge commit."
+      ]
+    },
+    "07": {
+      "title": "Revert Seguro",
+      "description": "O commit `c700002` ativou logs de debug em produção. Desfaça essa mudança na `main` criando um novo commit de reversão, sem apagar o histórico.",
+      "hints": [
+        "Execute `git revert c700002` estando em `main`.",
+        "O novo commit restaura `DEBUG = false` mantendo o histórico intacto."
+      ]
+    },
+    "08": {
+      "title": "Reset Local",
+      "description": "A branch de experimento `exp/cache` ficou quebrada no commit `c800002`. Volte o ponteiro e os arquivos de `exp/cache` para o commit estável `c800001`.",
+      "hints": [
+        "Use `git log --oneline` para confirmar o hash `c800001`.",
+        "Rode `git reset --hard c800001` para restaurar a branch e o working tree."
+      ]
+    },
+    "09": {
+      "title": "Limpeza de Branch",
+      "description": "A branch `feat/logo` já foi integrada na `main`, mas você ainda está nela. Troque para `main` e remova a branch antiga.",
+      "hints": [
+        "O Git não deixa apagar a branch atual. Rode `git switch main` primeiro.",
+        "Depois remova com `git branch -d feat/logo`."
+      ]
+    },
+    "10": {
+      "title": "Fluxo Completo de Release",
+      "description": "Junte tudo: atualize `feat/profile` sobre a `main` com `rebase`, integre na `main` sem criar merge commit e apague a branch `feat/profile` ao final.",
+      "hints": [
+        "Estando em `feat/profile`, execute `git rebase main`.",
+        "Troque para `main` (`git switch main`) e rode `git merge feat/profile` (será fast-forward).",
+        "Finalize removendo a branch integrada com `git branch -d feat/profile`."
+      ]
     }
   }
 }

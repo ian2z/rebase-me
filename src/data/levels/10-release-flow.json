@@ -1,0 +1,76 @@
+{
+  "id": "10-release-flow",
+  "order": 10,
+  "titleKey": "levels.10.title",
+  "descriptionKey": "levels.10.description",
+  "hintsKeys": [
+    "levels.10.hints.0",
+    "levels.10.hints.1",
+    "levels.10.hints.2"
+  ],
+  "features": {
+    "allowFileEditing": false
+  },
+  "initialState": {
+    "commits": {
+      "c0a0001": {
+        "id": "c0a0001",
+        "parents": [],
+        "message": "chore: initial service",
+        "tree": {
+          "README.md": "# Service\n"
+        },
+        "timestamp": 1700001000
+      },
+      "c0a0002": {
+        "id": "c0a0002",
+        "parents": ["c0a0001"],
+        "message": "fix: harden auth cookie",
+        "tree": {
+          "README.md": "# Service\n",
+          "auth.js": "export const secure = true;\n"
+        },
+        "timestamp": 1700001010
+      },
+      "c0a0003": {
+        "id": "c0a0003",
+        "parents": ["c0a0001"],
+        "message": "feat: add user profile",
+        "tree": {
+          "README.md": "# Service\n",
+          "profile.js": "export const profile = {};\n"
+        },
+        "timestamp": 1700001020
+      }
+    },
+    "branches": {
+      "main": "c0a0002",
+      "feat/profile": "c0a0003"
+    },
+    "head": {
+      "type": "branch",
+      "ref": "feat/profile"
+    },
+    "workingTree": {
+      "README.md": "# Service\n",
+      "profile.js": "export const profile = {};\n"
+    },
+    "staged": {},
+    "conflicts": {},
+    "stashes": []
+  },
+  "goal": {
+    "headOnBranch": "main",
+    "branches": {
+      "main": {
+        "mustExist": true,
+        "mustContainCommitMessages": ["auth cookie", "user profile"]
+      },
+      "feat/profile": {
+        "mustExist": false
+      }
+    },
+    "noMergeCommits": true,
+    "noConflicts": true
+  }
+}

@@ -1,16 +1,22 @@
 import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
+  Archive,
   ArrowRight,
   Check,
   FileCode,
   Flag,
   GitBranch,
   GitCommitHorizontal,
+  GitCompareArrows,
   GitMerge,
   Lock,
+  Rocket,
   RotateCcw,
+  Scissors,
   Terminal,
+  Trash2,
+  Undo2,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LEVELS } from '../../data/levels';
@@ -32,6 +38,20 @@ function getLevelIcon(order: number) {
       return GitBranch;
     case 3:
       return GitMerge;
+    case 4:
+      return GitCompareArrows;
+    case 5:
+      return Archive;
+    case 6:
+      return Scissors;
+    case 7:
+      return Undo2;
+    case 8:
+      return RotateCcw;
+    case 9:
+      return Trash2;
+    case 10:
+      return Rocket;
     default:
       return GitCommitHorizontal;
   }
@@ -142,11 +162,12 @@ export const LevelMap: React.FC = () => {
     <div className="flex min-h-screen flex-col bg-canvas text-text-primary">
       {/* Swiss Architectural Header — hairline cells, zero floating chrome */}
       <header className="sticky top-0 z-30 flex h-12 items-stretch justify-between border-b border-border bg-surface">
-        <div className="flex items-center gap-3 px-6">
-          <span className="h-2.5 w-2.5 bg-gh-green" />
-          <span className="font-mono text-xs font-semibold tracking-[0.14em] text-text-primary">
-            {t('brand')}
-          </span>
+        <div className="flex items-center px-6">
+          <img
+            src="/logo-rebase-me.png"
+            alt={t('brand')}
+            className="h-10 w-auto shrink-0 object-contain"
+          />
         </div>
 
         <div className="flex items-stretch">
@@ -202,14 +223,49 @@ export const LevelMap: React.FC = () => {
             backgroundSize: '24px 24px',
           }}
         >
-          {/* Flush-left Swiss heading band */}
-          <div className="flex items-baseline justify-between border-b border-border bg-canvas/85 px-6 py-5 lg:px-10">
-            <h1 className="text-3xl font-semibold tracking-[-0.03em] leading-none text-text-primary">
-              {t('levelMap.title')}
-            </h1>
-            <span className="font-mono text-xs tabular-nums text-text-muted">
-              {completedCount}/{totalCount}
-            </span>
+          {/* Flush-left Swiss heading band with interactive level strip */}
+          <div className="sticky top-12 z-20 flex flex-wrap items-center justify-between gap-4 border-b border-border bg-canvas/95 backdrop-blur px-6 py-4 lg:px-10">
+            <div className="flex items-baseline gap-3">
+              <h1 className="text-2xl font-semibold tracking-[-0.03em] leading-none text-text-primary">
+                {t('levelMap.title')}
+              </h1>
+              <span className="font-mono text-[11px] tabular-nums text-gh-blue">
+                {completedCount === totalCount
+                  ? `${completedCount}/${totalCount}`
+                  : `→ LVL ${String(
+                      LEVELS.find((l) => l.id === activeLevelId)?.order ?? 1
+                    ).padStart(2, '0')}`}
+              </span>
+            </div>
+
+            {/* Contribution-grid style level jump bar */}
+            <div className="flex items-center gap-1" aria-label={t('levelMap.title')}>
+              {LEVELS.map((lvl) => {
+                const done = completedLevelIds.includes(lvl.id);
+                const cur = lvl.id === activeLevelId && !done;
+                const sel = lvl.id === selectedLevel.id;
+                const unlocked = unlockedLevelIds.includes(lvl.id) || done;
+                const tone = done
+                  ? 'bg-gh-green border-gh-green/60'
+                  : cur
+                  ? 'bg-gh-blue border-gh-blue/70'
+                  : unlocked
+                  ? 'bg-text-muted/40 border-text-muted'
+                  : 'bg-elevated border-border';
+
+                return (
+                  <button
+                    key={lvl.id}
+                    type="button"
+                    onClick={() => setSelectedId(lvl.id)}
+                    title={`LVL ${String(lvl.order).padStart(2, '0')}`}
+                    className={`h-3.5 w-3.5 rounded-[2px] border transition-transform hover:scale-110 ${tone} ${
+                      sel ? 'ring-1 ring-text-primary ring-offset-1 ring-offset-canvas' : ''
+                    }`}
+                  />
+                );
+              })}
+            </div>
           </div>
 
           {/* Centered winding trail */}
@@ -392,8 +448,8 @@ export const LevelMap: React.FC = () => {
           </div>
         </section>
 
-        {/* Right 5 Columns: Full-Height Swiss Inspector Pane */}
-        <aside className="flex flex-col justify-between bg-surface lg:col-span-5">
+        {/* Right 5 Columns: Sticky Full-Height Swiss Inspector Pane */}
+        <aside className="flex flex-col justify-between bg-surface lg:sticky lg:top-12 lg:col-span-5 lg:h-[calc(100vh-3rem)] lg:overflow-y-auto">
           <AnimatePresence mode="wait">
             <motion.div
               key={selectedLevel.id}
@@ -518,7 +574,10 @@ export const LevelMap: React.FC = () => {
             <div className="flex items-center justify-end border-t border-border px-6 py-3.5 lg:px-10">
               <button
                 type="button"
-                onClick={resetAllProgress}
+                onClick={() => {
+                  resetAllProgress();
+                  setSelectedId(LEVELS[0].id);
+                }}
                 className="inline-flex items-center gap-1.5 font-mono text-xs text-text-muted transition-colors hover:text-gh-red"
               >
                 <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />

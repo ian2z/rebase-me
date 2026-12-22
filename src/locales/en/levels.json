@@ -28,6 +28,65 @@
         "Then run `git add config.js` and finish with `git merge --continue` (or `git commit -m \"merge: api port\"`)."
       ],
       "alternativeTipMerge": "Nice! You resolved this with `merge` (creating a 2-parent merge commit). On teams that prefer a linear history, you can also run `git rebase main` from `feat/api-port` before updating `main`."
+    },
+    "04": {
+      "title": "Linear Rebase",
+      "description": "`main` moved forward while you worked on `feat/footer`. Replay your commit on top of `main` to keep a linear history (no merge commits).",
+      "hints": [
+        "You are already on `feat/footer`. Run `git rebase main`.",
+        "Check `git log --oneline`: `feat/footer` now sits directly on top of `main`."
+      ]
+    },
+    "05": {
+      "title": "Stash and Switch",
+      "description": "You have uncommitted work in `search.js` on `feat/search`, but need to ship a quick fix on `main`. Stash your changes, commit a fix on `main`, switch back to `feat/search`, restore the stash, and commit.",
+      "hints": [
+        "Run `git stash` to save your `search.js` changes.",
+        "Switch to `main` (`git switch main`), create a file (`echo \"ok\" > hotfix.txt`), stage it, and commit with `fix` in the message.",
+        "Switch back to `feat/search` (`git switch feat/search`) and run `git stash pop`.",
+        "Finish with `git add search.js` and `git commit -m \"feat: add search query\"`."
+      ]
+    },
+    "06": {
+      "title": "Surgical Cherry-Pick",
+      "description": "`feat/payments` still holds unfinished work (`checkout.html`), but includes an urgent fix in `money.js` (`c600004`). Copy only that commit into `main` without merging.",
+      "hints": [
+        "Run `git cherry-pick c600004` while on `main`.",
+        "Check `git log --oneline` to confirm only the fix landed with no merge commit."
+      ]
+    },
+    "07": {
+      "title": "Safe Revert",
+      "description": "Commit `c700002` turned debug logs on in production. Undo it on `main` by adding a new revert commit without rewriting history.",
+      "hints": [
+        "Run `git revert c700002` while on `main`.",
+        "The new commit restores `DEBUG = false` while keeping history intact."
+      ]
+    },
+    "08": {
+      "title": "Hard Reset",
+      "description": "The experiment branch `exp/cache` broke on commit `c800002`. Reset both the branch pointer and working tree back to `c800001`.",
+      "hints": [
+        "Use `git log --oneline` to confirm the hash `c800001`.",
+        "Run `git reset --hard c800001` to restore the branch and working tree."
+      ]
+    },
+    "09": {
+      "title": "Branch Cleanup",
+      "description": "`feat/logo` is already merged into `main`, but it is still checked out. Switch to `main` and delete the finished branch.",
+      "hints": [
+        "Git cannot delete the current branch. Run `git switch main` first.",
+        "Then delete it with `git branch -d feat/logo`."
+      ]
+    },
+    "10": {
+      "title": "Full Release Flow",
+      "description": "Put it all together: rebase `feat/profile` onto `main`, integrate it into `main` without a merge commit, and delete `feat/profile`.",
+      "hints": [
+        "While on `feat/profile`, run `git rebase main`.",
+        "Switch to `main` (`git switch main`) and run `git merge feat/profile` (fast-forward).",
+        "Finish by deleting the merged branch with `git branch -d feat/profile`."
+      ]
     }
   }
 }
