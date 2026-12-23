@@ -50,10 +50,12 @@ export const GameWorkspace: React.FC = () => {
   const revealNextHint = useGameStore((s) => s.revealNextHint);
 
   const [activeTab, setActiveTab] = useState<'terminal' | 'files'>('terminal');
+  const [mobilePane, setMobilePane] = useState<'terminal' | 'graph' | 'files'>('terminal');
   const [missionOpen, setMissionOpen] = useState(true);
 
   useEffect(() => {
     setActiveTab('terminal');
+    setMobilePane('terminal');
   }, [activeLevel?.id]);
 
   const liveChecks = useMemo(() => {
@@ -75,38 +77,44 @@ export const GameWorkspace: React.FC = () => {
   const passedChecksCount = liveChecks.filter((c) => c.passed).length;
 
   return (
-    <div className="flex h-screen flex-col bg-canvas text-text-primary overflow-hidden">
+    <div className="flex h-[100dvh] lg:h-screen flex-col bg-canvas text-text-primary overflow-hidden">
       {/* Swiss Architectural Topbar (48px) — hairline cell divisions */}
       <header className="flex h-12 shrink-0 items-stretch justify-between border-b border-border bg-surface">
         <div className="flex items-stretch min-w-0">
           <button
             type="button"
             onClick={backToMap}
-            className="inline-flex items-center gap-2 border-r border-border px-4 text-xs font-medium text-text-secondary transition-colors hover:bg-elevated hover:text-text-primary"
+            aria-label={t('workspace.backToMap')}
+            className="inline-flex items-center gap-2 border-r border-border px-3 sm:px-4 text-xs font-medium text-text-secondary transition-colors hover:bg-elevated hover:text-text-primary"
           >
-            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <ArrowLeft className="h-4 w-4 sm:h-3.5 sm:w-3.5" strokeWidth={1.5} />
             <span className="hidden sm:inline">{t('workspace.backToMap')}</span>
           </button>
 
-          <div className="flex items-center gap-3 px-4 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 min-w-0">
             <span className="shrink-0 font-mono text-xs font-semibold tabular-nums tracking-[0.1em] text-gh-blue">
               LVL {num}
             </span>
-            <h1 className="truncate text-sm font-semibold tracking-[-0.015em] text-text-primary">
+            <h1 className="truncate text-xs sm:text-sm font-semibold tracking-[-0.015em] text-text-primary">
               {title}
             </h1>
           </div>
         </div>
 
-        <div className="flex items-stretch">
+        <div className="flex items-stretch shrink-0">
           {hints.length > 0 && (
             <button
               type="button"
-              onClick={revealNextHint}
+              onClick={() => {
+                revealNextHint();
+                setMissionOpen(true);
+                if (mobilePane === 'graph') setMobilePane('terminal');
+              }}
               disabled={revealedHintsCount >= hints.length}
-              className="inline-flex items-center gap-1.5 border-l border-border px-3.5 font-mono text-xs text-gh-amber transition-colors hover:bg-gh-amber/10 disabled:cursor-not-allowed disabled:opacity-35"
+              aria-label={t('workspace.hints')}
+              className="inline-flex items-center gap-1.5 border-l border-border px-3 sm:px-3.5 font-mono text-xs text-gh-amber transition-colors hover:bg-gh-amber/10 disabled:cursor-not-allowed disabled:opacity-35"
             >
-              <Lightbulb className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <Lightbulb className="h-4 w-4 sm:h-3.5 sm:w-3.5" strokeWidth={1.5} />
               <span className="hidden sm:inline tabular-nums">
                 {t('workspace.hints')} {revealedHintsCount}/{hints.length}
               </span>
@@ -116,9 +124,10 @@ export const GameWorkspace: React.FC = () => {
             type="button"
             onClick={undo}
             disabled={undoStack.length === 0}
-            className="inline-flex items-center gap-1.5 border-l border-border px-3.5 font-mono text-xs text-text-secondary transition-colors hover:bg-elevated hover:text-text-primary disabled:cursor-not-allowed disabled:opacity-35"
+            aria-label={t('workspace.undo')}
+            className="inline-flex items-center gap-1.5 border-l border-border px-3 sm:px-3.5 font-mono text-xs text-text-secondary transition-colors hover:bg-elevated hover:text-text-primary disabled:cursor-not-allowed disabled:opacity-35"
           >
-            <Undo2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <Undo2 className="h-4 w-4 sm:h-3.5 sm:w-3.5" strokeWidth={1.5} />
             <span className="hidden sm:inline tabular-nums">
               {t('workspace.undo')}
               {undoStack.length > 0 ? ` (${undoStack.length})` : ''}
@@ -127,24 +136,73 @@ export const GameWorkspace: React.FC = () => {
           <button
             type="button"
             onClick={resetLevel}
-            className="inline-flex items-center gap-1.5 border-l border-border px-3.5 font-mono text-xs text-text-secondary transition-colors hover:bg-gh-red/10 hover:text-gh-red"
+            aria-label={t('workspace.reset')}
+            className="inline-flex items-center gap-1.5 border-l border-border px-3 sm:px-3.5 font-mono text-xs text-text-secondary transition-colors hover:bg-gh-red/10 hover:text-gh-red"
           >
-            <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
+            <RotateCcw className="h-4 w-4 sm:h-3.5 sm:w-3.5" strokeWidth={1.5} />
             <span className="hidden sm:inline">{t('workspace.reset')}</span>
           </button>
         </div>
       </header>
 
+      {/* Mobile-only pane switcher (< lg) */}
+      <nav className="flex h-11 shrink-0 items-stretch border-b border-border bg-surface lg:hidden">
+        <button
+          type="button"
+          onClick={() => setMobilePane('terminal')}
+          className={`flex flex-1 items-center justify-center gap-2 font-mono text-xs font-medium transition-colors ${
+            mobilePane === 'terminal'
+              ? 'border-b-2 border-b-gh-blue bg-canvas text-text-primary'
+              : 'text-text-muted'
+          }`}
+        >
+          <TerminalIcon className="h-3.5 w-3.5" strokeWidth={1.6} />
+          {t('workspace.tabTerminal')}
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobilePane('graph')}
+          className={`flex flex-1 items-center justify-center gap-1.5 border-l border-border px-2 font-mono text-xs font-medium transition-colors ${
+            mobilePane === 'graph'
+              ? 'border-b-2 border-b-gh-blue bg-canvas text-text-primary'
+              : 'text-text-muted'
+          }`}
+        >
+          <span>{t('workspace.tabGraph')}</span>
+          <span className="tabular-nums text-[10px] text-text-muted">
+            ({Object.keys(repoState.commits).length})
+          </span>
+        </button>
+        {activeLevel.features.allowFileEditing && (
+          <button
+            type="button"
+            onClick={() => setMobilePane('files')}
+            className={`flex flex-1 items-center justify-center gap-2 border-l border-border font-mono text-xs font-medium transition-colors ${
+              mobilePane === 'files'
+                ? 'border-b-2 border-b-gh-blue bg-canvas text-text-primary'
+                : 'text-text-muted'
+            }`}
+          >
+            <FileCode className="h-3.5 w-3.5" strokeWidth={1.6} />
+            {t('workspace.tabFiles')}
+          </button>
+        )}
+      </nav>
+
       {/* Split-screen architectural workspace */}
       <div className="flex flex-1 flex-col lg:flex-row min-h-0">
-        {/* Left Panel (44%): Mission + Live Objectives + Terminal/Files */}
-        <section className="flex flex-1 flex-col border-b border-border lg:w-[44%] lg:flex-none lg:border-b-0 lg:border-r min-h-0">
+        {/* Left Panel (44% desktop; full height on mobile when terminal/files active) */}
+        <section
+          className={`${
+            mobilePane === 'graph' ? 'hidden lg:flex' : 'flex'
+          } flex-1 flex-col lg:w-[44%] lg:flex-none lg:border-b-0 lg:border-r border-border min-h-0`}
+        >
           {/* Collapsible Mission & Live Goal Checklist */}
           <div className="shrink-0 border-b border-border bg-surface">
             <button
               type="button"
               onClick={() => setMissionOpen((v) => !v)}
-              className="flex h-10 w-full items-center justify-between px-5 text-left transition-colors hover:bg-elevated/40"
+              className="flex h-10 w-full items-center justify-between px-4 lg:px-5 text-left transition-colors hover:bg-elevated/40"
             >
               <div className="flex items-center gap-3">
                 <span className="swiss-kicker text-gh-green">
@@ -170,7 +228,7 @@ export const GameWorkspace: React.FC = () => {
                   transition={{ duration: 0.18 }}
                   className="overflow-hidden"
                 >
-                  <div className="border-t border-border-muted px-5 py-4 space-y-3.5">
+                  <div className="max-h-[34vh] overflow-y-auto lg:max-h-none border-t border-border-muted px-4 py-3 lg:px-5 lg:py-4 space-y-3 lg:space-y-3.5">
                     <p className="text-[13px] leading-relaxed text-text-secondary">
                       {description}
                     </p>
@@ -242,9 +300,9 @@ export const GameWorkspace: React.FC = () => {
             </AnimatePresence>
           </div>
 
-          {/* Flush Architectural Tabs when allowFileEditing is true */}
+          {/* Flush Architectural Tabs on desktop when allowFileEditing is true */}
           {activeLevel.features.allowFileEditing && (
-            <div className="flex h-10 shrink-0 items-stretch border-b border-border bg-surface">
+            <div className="hidden lg:flex h-10 shrink-0 items-stretch border-b border-border bg-surface">
               <button
                 type="button"
                 onClick={() => setActiveTab('terminal')}
@@ -274,16 +332,28 @@ export const GameWorkspace: React.FC = () => {
 
           {/* Terminal / FileEditor */}
           <div className="flex-1 min-h-0">
-            {activeLevel.features.allowFileEditing && activeTab === 'files' ? (
-              <FileEditor />
+            {activeLevel.features.allowFileEditing &&
+            (activeTab === 'files' || mobilePane === 'files') ? (
+              <div className="h-full">
+                <div className="hidden lg:block h-full">
+                  {activeTab === 'files' ? <FileEditor /> : <Terminal />}
+                </div>
+                <div className="lg:hidden h-full">
+                  {mobilePane === 'files' ? <FileEditor /> : <Terminal />}
+                </div>
+              </div>
             ) : (
               <Terminal />
             )}
           </div>
         </section>
 
-        {/* Right Panel (56%): Centered GitGraph */}
-        <section className="flex-1 min-h-[260px] lg:w-[56%] lg:flex-none min-w-0">
+        {/* Right Panel (56% desktop; full height on mobile when graph active) */}
+        <section
+          className={`${
+            mobilePane === 'graph' ? 'flex' : 'hidden lg:flex'
+          } flex-1 flex-col lg:w-[56%] lg:flex-none min-h-0 min-w-0`}
+        >
           <GitGraph repoState={repoState} celebrate={Boolean(victory?.passed)} />
         </section>
       </div>

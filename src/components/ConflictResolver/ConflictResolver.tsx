@@ -53,17 +53,17 @@ export const ConflictResolver: React.FC = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-2.5 sm:p-4"
         >
           <motion.div
             initial={{ scale: 0.96, opacity: 0, y: 8 }}
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.96, opacity: 0, y: 8 }}
             transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-            className="flex w-full max-w-2xl flex-col rounded-sm border border-border bg-surface"
+            className="flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-y-auto rounded-sm border border-border bg-surface"
           >
             {/* Header */}
-            <div className="flex items-start justify-between border-b border-border px-5 py-4">
+            <div className="flex items-start justify-between gap-2 border-b border-border px-4 py-3 sm:px-5 sm:py-4">
               <div className="flex items-start gap-3">
                 <AlertTriangle
                   className="mt-0.5 h-5 w-5 shrink-0 text-gh-red"
@@ -84,7 +84,7 @@ export const ConflictResolver: React.FC = () => {
             </div>
 
             {/* Quick action buttons */}
-            <div className="flex flex-wrap items-center gap-2 border-b border-border bg-canvas px-5 py-3">
+            <div className="flex flex-wrap items-center gap-2 border-b border-border bg-canvas px-4 py-2.5 sm:px-5 sm:py-3">
               <button
                 type="button"
                 onClick={handleAcceptCurrent}
@@ -109,13 +109,15 @@ export const ConflictResolver: React.FC = () => {
             </div>
 
             {/* Editable textarea */}
-            <div className="p-5">
+            <div className="p-4 sm:p-5">
               <textarea
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
-                rows={9}
+                rows={8}
                 spellCheck={false}
-                className="w-full rounded-md border border-border bg-canvas p-3.5 font-mono text-[13px] leading-relaxed text-text-primary focus:border-gh-blue focus:outline-none"
+                autoCapitalize="none"
+                autoCorrect="off"
+                className="w-full rounded-sm border border-border bg-canvas p-3.5 font-mono text-base sm:text-[13px] leading-relaxed text-text-primary focus:border-gh-blue focus:outline-none"
               />
               {markersPresent && (
                 <p className="mt-2 font-mono text-xs text-gh-amber">
@@ -125,12 +127,12 @@ export const ConflictResolver: React.FC = () => {
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-end border-t border-border px-5 py-3.5">
+            <div className="flex items-center justify-end border-t border-border px-4 py-3 sm:px-5 sm:py-3.5">
               <button
                 type="button"
                 disabled={markersPresent}
                 onClick={handleConfirm}
-                className="inline-flex items-center gap-1.5 rounded-sm bg-gh-green-btn px-4 py-2 text-xs font-semibold text-white transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex w-full sm:w-auto items-center justify-center gap-1.5 rounded-sm bg-gh-green-btn px-4 py-2.5 sm:py-2 text-xs font-semibold text-white transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Check className="h-3.5 w-3.5" strokeWidth={2} />
                 {t('conflict.confirm')}

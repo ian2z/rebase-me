@@ -40,8 +40,8 @@ export const FileEditor: React.FC = () => {
   };
 
   return (
-    <div className="flex h-full bg-surface">
-      <div className="w-44 shrink-0 border-r border-border overflow-y-auto">
+    <div className="flex h-full flex-col lg:flex-row bg-surface">
+      <div className="flex shrink-0 flex-row overflow-x-auto border-b border-border lg:w-44 lg:flex-col lg:overflow-x-visible lg:overflow-y-auto lg:border-b-0 lg:border-r">
         {files.map((file) => {
           const isSelected = file === selectedFile;
           const isConflict = Boolean(repoState.conflicts[file]);
@@ -56,14 +56,14 @@ export const FileEditor: React.FC = () => {
               key={file}
               type="button"
               onClick={() => setSelectedFile(file)}
-              className={`flex w-full items-center gap-2 border-b border-border-muted px-3 py-2 text-left font-mono text-xs transition-colors ${
+              className={`flex shrink-0 lg:w-full items-center gap-2 border-r lg:border-r-0 lg:border-b border-border-muted px-3 py-2.5 lg:py-2 text-left font-mono text-xs transition-colors ${
                 isSelected
                   ? 'bg-elevated text-text-primary'
                   : 'text-text-secondary hover:bg-elevated/60'
               }`}
             >
               <FileCode className="h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
-              <span className="truncate flex-1">{file}</span>
+              <span className="truncate lg:flex-1">{file}</span>
               {isConflict && (
                 <span className="h-2 w-2 rounded-full bg-gh-red" title={t('files.conflict')} />
               )}
@@ -96,7 +96,9 @@ export const FileEditor: React.FC = () => {
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           spellCheck={false}
-          className="flex-1 w-full resize-none bg-canvas p-4 font-mono text-[13px] leading-relaxed text-text-primary focus:outline-none"
+          autoCapitalize="none"
+          autoCorrect="off"
+          className="flex-1 w-full resize-none bg-canvas p-4 font-mono text-base sm:text-[13px] leading-relaxed text-text-primary focus:outline-none"
         />
       </div>
     </div>

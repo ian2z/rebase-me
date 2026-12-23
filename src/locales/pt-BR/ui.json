@@ -22,6 +22,7 @@
     "undo": "Undo",
     "reset": "Reset",
     "tabTerminal": "Terminal",
+    "tabGraph": "Grafo",
     "tabFiles": "Files",
     "missionLabel": "MISSÃO",
     "graphTitle": "GRAFO DE COMMITS",

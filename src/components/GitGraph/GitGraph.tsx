@@ -99,7 +99,7 @@ export const GitGraph: React.FC<GitGraphProps> = ({
 
       {/* Main Graph Canvas with subtle dot grid — centered */}
       <div
-        className="relative flex flex-1 overflow-auto p-6"
+        className="relative flex flex-1 overflow-auto p-3 sm:p-6"
         style={{
           backgroundImage:
             'radial-gradient(rgba(48, 54, 61, 0.42) 1px, transparent 1px)',
@@ -110,7 +110,6 @@ export const GitGraph: React.FC<GitGraphProps> = ({
           className="relative m-auto flex shrink-0 items-start"
           style={{
             minHeight: `${svgHeight}px`,
-            width: `${svgWidth + 360}px`,
           }}
         >
           {/* SVG lanes, guide rails, edges & commit nodes */}
@@ -315,7 +314,7 @@ export const GitGraph: React.FC<GitGraphProps> = ({
           </svg>
 
           {/* Commit metadata rows aligned with SVG y positions */}
-          <div className="relative w-[360px] shrink-0">
+          <div className="relative w-[240px] sm:w-[360px] shrink-0">
             {layout.nodes.map((node) => {
               const dimmed =
                 highlightedSet !== null && !highlightedSet.has(node.id);

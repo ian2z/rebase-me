@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
+import { ArrowUp, CornerDownLeft } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useGameStore } from '../../store/useGameStore';
 
@@ -22,6 +23,18 @@ const GIT_SUBCOMMANDS = [
 ];
 
 const SHELL_COMMANDS = ['git', 'ls', 'cat', 'echo', 'clear', 'help'];
+
+const MOBILE_CHIPS: Array<{ label: string; insert: string; run?: boolean }> = [
+  { label: 'git', insert: 'git ' },
+  { label: 'status', insert: 'git status', run: true },
+  { label: 'add .', insert: 'git add .', run: true },
+  { label: 'commit', insert: 'git commit -m "' },
+  { label: 'switch', insert: 'git switch ' },
+  { label: 'merge', insert: 'git merge ' },
+  { label: 'rebase', insert: 'git rebase ' },
+  { label: 'stash', insert: 'git stash', run: true },
+  { label: 'log', insert: 'git log --oneline', run: true },
+];
 
 export const Terminal: React.FC = () => {
   const { t } = useTranslation();
@@ -100,6 +113,16 @@ export const Terminal: React.FC = () => {
     setHistoryIndex(null);
   };
 
+  const recallPreviousCommand = () => {
+    if (commandHistory.length === 0) return;
+    const nextIdx =
+      historyIndex === null
+        ? commandHistory.length - 1
+        : Math.max(0, historyIndex - 1);
+    setHistoryIndex(nextIdx);
+    setInput(commandHistory[nextIdx]);
+  };
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Tab') {
       e.preventDefault();
@@ -115,13 +138,7 @@ export const Terminal: React.FC = () => {
 
     if (e.key === 'ArrowUp') {
       e.preventDefault();
-      if (commandHistory.length === 0) return;
-      const nextIdx =
-        historyIndex === null
-          ? commandHistory.length - 1
-          : Math.max(0, historyIndex - 1);
-      setHistoryIndex(nextIdx);
-      setInput(commandHistory[nextIdx]);
+      recallPreviousCommand();
     } else if (e.key === 'ArrowDown') {
       e.preventDefault();
       if (historyIndex === null) return;
@@ -140,10 +157,14 @@ export const Terminal: React.FC = () => {
     <motion.div
       animate={shaking ? { x: [0, -4, 4, -2, 2, 0] } : { x: 0 }}
       transition={{ duration: 0.24 }}
-      onClick={() => inputRef.current?.focus()}
       className="flex h-full flex-col bg-canvas font-mono text-[13px] leading-relaxed"
     >
-      <div className="flex-1 overflow-y-auto px-5 py-4 space-y-2">
+      <div
+        onClick={() => {
+          if (window.innerWidth >= 1024) inputRef.current?.focus();
+        }}
+        className="flex-1 overflow-y-auto px-4 py-3 lg:px-5 lg:py-4 space-y-2"
+      >
         {terminalLog.map((entry) => (
           <motion.div
             key={entry.id}
@@ -182,15 +203,62 @@ export const Terminal: React.FC = () => {
         <div ref={bottomRef} />
       </div>
 
+      {/* Mobile-only quick-command strip (< lg) */}
+      <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-t border-border bg-surface/90 px-3 py-2 lg:hidden">
+        <button
+          type="button"
+          onClick={() => {
+            handleAutocomplete();
+            inputRef.current?.focus();
+          }}
+          className="shrink-0 rounded-sm border border-border bg-canvas px-2.5 py-1.5 font-mono text-xs font-medium text-gh-blue active:bg-elevated"
+        >
+          Tab
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            recallPreviousCommand();
+            inputRef.current?.focus();
+          }}
+          disabled={commandHistory.length === 0}
+          aria-label="Previous command"
+          className="inline-flex shrink-0 items-center justify-center rounded-sm border border-border bg-canvas px-2.5 py-1.5 font-mono text-xs text-text-secondary active:bg-elevated disabled:opacity-35"
+        >
+          <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.8} />
+        </button>
+        {MOBILE_CHIPS.map((chip) => (
+          <button
+            key={chip.label}
+            type="button"
+            onClick={() => {
+              if (chip.run) {
+                runCommand(chip.insert);
+                setInput('');
+                setHistoryIndex(null);
+              } else {
+                setInput((prev) =>
+                  prev.length === 0 ? chip.insert : `${prev}${chip.insert}`
+                );
+                inputRef.current?.focus();
+              }
+            }}
+            className="shrink-0 rounded-sm border border-border bg-canvas px-2.5 py-1.5 font-mono text-xs text-text-secondary active:bg-elevated active:text-text-primary"
+          >
+            {chip.label}
+          </button>
+        ))}
+      </div>
+
       <form
         onSubmit={handleSubmit}
-        className="flex shrink-0 items-center gap-2 border-t border-border bg-surface px-5 py-3"
+        className="flex shrink-0 items-center gap-2 border-t border-border bg-surface px-3.5 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] lg:px-5 lg:py-3"
       >
         <div className="flex shrink-0 items-center text-xs sm:text-[13px]">
           <span className="hidden sm:inline text-gh-green">user@rebase-me</span>
           <span className="hidden sm:inline text-text-muted">:</span>
-          <span className="text-gh-blue">~/repo</span>
-          <span className="ml-1 text-gh-purple">({branchLabel})</span>
+          <span className="hidden sm:inline text-gh-blue">~/repo</span>
+          <span className="sm:ml-1 text-gh-purple">({branchLabel})</span>
           <span className="ml-0.5 text-text-muted">$</span>
         </div>
         <input
@@ -201,9 +269,19 @@ export const Terminal: React.FC = () => {
           placeholder={t('workspace.terminalPlaceholder')}
           spellCheck={false}
           autoComplete="off"
-          autoFocus
-          className="flex-1 min-w-0 bg-transparent font-mono text-[13px] text-text-primary placeholder:text-text-muted focus:outline-none"
+          autoCapitalize="none"
+          autoCorrect="off"
+          enterKeyHint="send"
+          inputMode="text"
+          className="flex-1 min-w-0 bg-transparent font-mono text-base sm:text-[13px] text-text-primary placeholder:text-text-muted focus:outline-none"
         />
+        <button
+          type="submit"
+          aria-label="Run command"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-gh-green-btn text-white active:brightness-110 lg:hidden"
+        >
+          <CornerDownLeft className="h-4 w-4" strokeWidth={2} />
+        </button>
         <span className="hidden xl:inline shrink-0 font-mono text-[10px] uppercase tracking-[0.08em] text-text-muted">
           {t('workspace.tabCompleteHint')}
         </span>

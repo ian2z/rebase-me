@@ -4,6 +4,8 @@ import {
   Archive,
   ArrowRight,
   Check,
+  ChevronDown,
+  ChevronUp,
   FileCode,
   Flag,
   GitBranch,
@@ -77,6 +79,7 @@ export const LevelMap: React.FC = () => {
   }, [completedLevelIds, unlockedLevelIds]);
 
   const [selectedId, setSelectedId] = useState<string>(activeLevelId);
+  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
 
   const selectedLevel =
     LEVELS.find((l) => l.id === selectedId) ??
@@ -162,17 +165,17 @@ export const LevelMap: React.FC = () => {
     <div className="flex min-h-screen flex-col bg-canvas text-text-primary">
       {/* Swiss Architectural Header — hairline cells, zero floating chrome */}
       <header className="sticky top-0 z-30 flex h-12 items-stretch justify-between border-b border-border bg-surface">
-        <div className="flex items-center px-6">
+        <div className="flex items-center px-3 sm:px-6">
           <img
             src="/logo-rebase-me.png"
             alt={t('brand')}
-            className="h-10 w-auto shrink-0 object-contain"
+            className="h-9 sm:h-10 w-auto shrink-0 object-contain"
           />
         </div>
 
         <div className="flex items-stretch">
-          <div className="hidden sm:flex items-center gap-3 border-l border-border px-5">
-            <div className="h-1 w-24 bg-elevated">
+          <div className="flex items-center gap-2 sm:gap-3 border-l border-border px-3 sm:px-5">
+            <div className="hidden sm:block h-1 w-24 bg-elevated">
               <motion.div
                 className="h-full bg-gh-green"
                 initial={false}
@@ -181,7 +184,7 @@ export const LevelMap: React.FC = () => {
               />
             </div>
             <span className="font-mono text-xs tabular-nums text-text-secondary">
-              {completedCount} / {totalCount}
+              {completedCount}/{totalCount}
             </span>
           </div>
 
@@ -239,7 +242,7 @@ export const LevelMap: React.FC = () => {
             </div>
 
             {/* Contribution-grid style level jump bar */}
-            <div className="flex items-center gap-1" aria-label={t('levelMap.title')}>
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-1" aria-label={t('levelMap.title')}>
               {LEVELS.map((lvl) => {
                 const done = completedLevelIds.includes(lvl.id);
                 const cur = lvl.id === activeLevelId && !done;
@@ -259,7 +262,7 @@ export const LevelMap: React.FC = () => {
                     type="button"
                     onClick={() => setSelectedId(lvl.id)}
                     title={`LVL ${String(lvl.order).padStart(2, '0')}`}
-                    className={`h-3.5 w-3.5 rounded-[2px] border transition-transform hover:scale-110 ${tone} ${
+                    className={`h-5 w-5 sm:h-3.5 sm:w-3.5 rounded-[2px] border transition-transform hover:scale-110 ${tone} ${
                       sel ? 'ring-1 ring-text-primary ring-offset-1 ring-offset-canvas' : ''
                     }`}
                   />
@@ -269,7 +272,7 @@ export const LevelMap: React.FC = () => {
           </div>
 
           {/* Centered winding trail */}
-          <div className="flex flex-1 items-center justify-center px-6 py-10">
+          <div className="flex flex-1 items-center justify-center px-6 pt-10 pb-36 lg:py-10">
             <div
               className="relative w-full max-w-[420px] select-none"
               style={{ aspectRatio: `${MAP_WIDTH} / ${mapHeight}` }}
@@ -448,8 +451,8 @@ export const LevelMap: React.FC = () => {
           </div>
         </section>
 
-        {/* Right 5 Columns: Sticky Full-Height Swiss Inspector Pane */}
-        <aside className="flex flex-col justify-between bg-surface lg:sticky lg:top-12 lg:col-span-5 lg:h-[calc(100vh-3rem)] lg:overflow-y-auto">
+        {/* Right 5 Columns: Sticky Full-Height Swiss Inspector Pane (desktop only) */}
+        <aside className="hidden lg:flex flex-col justify-between bg-surface lg:sticky lg:top-12 lg:col-span-5 lg:h-[calc(100vh-3rem)] lg:overflow-y-auto">
           <AnimatePresence mode="wait">
             <motion.div
               key={selectedLevel.id}
@@ -587,6 +590,106 @@ export const LevelMap: React.FC = () => {
           )}
         </aside>
       </main>
+
+      {/* Mobile-only Sticky Bottom Action Sheet (< lg) */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 backdrop-blur px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] lg:hidden">
+        <AnimatePresence initial={false}>
+          {mobileSheetOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.18 }}
+              className="overflow-hidden"
+            >
+              <div className="mb-3 border-b border-border pb-3 space-y-2.5">
+                <p className="text-xs leading-relaxed text-text-secondary">
+                  {selDesc}
+                </p>
+                <div className="flex items-center justify-between font-mono text-[11px] text-text-muted">
+                  <span>
+                    {selectedLevel.features.allowFileEditing
+                      ? t('levelMap.fileEditingEnabled')
+                      : t('levelMap.terminalOnly')}
+                  </span>
+                  {completedLevelIds.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        resetAllProgress();
+                        setSelectedId(LEVELS[0].id);
+                        setMobileSheetOpen(false);
+                      }}
+                      className="inline-flex items-center gap-1 text-gh-red"
+                    >
+                      <RotateCcw className="h-3 w-3" strokeWidth={1.6} />
+                      {t('levelMap.resetProgress')}
+                    </button>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        <div className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => setMobileSheetOpen((v) => !v)}
+            className="flex min-w-0 flex-1 items-center gap-2 text-left"
+          >
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.1em]">
+                <span className="text-text-muted">
+                  {t('levelMap.levelLabel')} {selNum}
+                </span>
+                <span
+                  className={
+                    selCompleted
+                      ? 'text-gh-green'
+                      : selUnlocked
+                      ? 'text-gh-blue'
+                      : 'text-text-muted'
+                  }
+                >
+                  ·{' '}
+                  {selCompleted
+                    ? t('levelMap.completed')
+                    : selUnlocked
+                    ? t('levelMap.current')
+                    : t('levelMap.locked')}
+                </span>
+              </div>
+              <div className="truncate text-sm font-semibold text-text-primary">
+                {selTitle}
+              </div>
+            </div>
+            {mobileSheetOpen ? (
+              <ChevronDown className="h-4 w-4 shrink-0 text-text-muted" strokeWidth={1.6} />
+            ) : (
+              <ChevronUp className="h-4 w-4 shrink-0 text-text-muted" strokeWidth={1.6} />
+            )}
+          </button>
+
+          <button
+            type="button"
+            disabled={!selUnlocked}
+            onClick={() => openLevel(selectedLevel.id)}
+            className={`inline-flex shrink-0 items-center gap-1.5 rounded-sm px-4 py-2.5 text-xs font-semibold transition-all active:translate-y-[1px] disabled:cursor-not-allowed disabled:opacity-40 ${
+              selCompleted
+                ? 'border border-border bg-elevated text-text-primary'
+                : selUnlocked
+                ? 'bg-gh-green-btn text-white'
+                : 'border border-border bg-canvas text-text-muted'
+            }`}
+          >
+            <span>
+              {selCompleted ? t('levelMap.replay') : t('levelMap.start')}
+            </span>
+            <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+          </button>
+        </div>
+      </div>
     </div>
   );
 };
